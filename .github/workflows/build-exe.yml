@@ -23,12 +23,15 @@ jobs:
       - name: Build Windows EXE (Setup + Portable)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
-        run: npm run build
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Verify dist files
+        shell: pwsh
+        run: Get-ChildItem -Path dist
 
       - name: Upload EXE Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: SKM-POS-Windows-EXE
-          path: |
-            dist/*.exe
+          path: dist/*.exe
           if-no-files-found: error
